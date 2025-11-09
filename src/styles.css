@@ -1,0 +1,114 @@
+:root{
+  --bg1:#0e0f12; --bg2:#151922;
+  --card:#111418cc; --text:#e9eef5; --muted:#98a2b3; --brand:#7c5cff; --accent:#00d4ff; --danger:#ff5c8a; --ok:#34d399;
+  --ring: 0 0 0 3px rgba(124,92,255,.25);
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--text); background: radial-gradient(1200px 800px at 20% -20%, #1b1f2b 0%, transparent 50%) , radial-gradient(1200px 800px at 120% 120%, #0f1320 0%, transparent 50%), linear-gradient(160deg,var(--bg1),var(--bg2));
+  overflow: hidden;
+}
+a{color:var(--accent)}
+button,input{font:inherit}
+
+.app{
+  position:relative; height:100%; width:100%; display:flex; align-items:center; justify-content:center; padding:32px;
+}
+
+.header{
+  position:fixed; top:16px; left:50%; transform:translateX(-50%);
+  display:flex; gap:12px; align-items:center; padding:10px 16px; border-radius:999px;
+  background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.08); backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.header .dot{
+  width:10px; height:10px; border-radius:50%; background: radial-gradient(circle at 30% 30%, var(--accent), #6ee7ff);
+  box-shadow:0 0 12px #00d4ff80, inset 0 0 6px #00d4ff80;
+}
+.header .title{font-weight:700; letter-spacing:.3px}
+.header .meta{color:var(--muted); font-size:14px}
+
+.card{
+  width:min(560px, 92vw); min-height: 460px;
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:24px; padding:20px; backdrop-filter: blur(12px);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  display:flex; gap:18px;
+}
+
+.poster{
+  flex:0 0 180px; height: 260px; border-radius:16px; overflow:hidden; background:#0d1016; border:1px solid rgba(255,255,255,.06);
+  box-shadow: 0 10px 40px rgba(0,0,0,.45);
+}
+.poster img{width:100%; height:100%; object-fit:cover}
+
+.content{flex:1; display:flex; flex-direction:column}
+.h1{font-size:22px; font-weight:800; letter-spacing:.2px; margin:2px 0 8px}
+.desc{color:var(--muted); line-height:1.45; font-size:14px; flex:1; white-space:pre-wrap}
+.metaRow{display:flex; gap:10px; margin:8px 0 14px}
+.tag{
+  font-size:12px; padding:6px 10px; border-radius:999px; color:#dbeafe;
+  background:linear-gradient(180deg, #1f2a44, #141c31); border:1px solid #263453;
+}
+
+.actions{display:flex; gap:12px; justify-content:center; margin-top:8px}
+.btn{
+  padding:12px 18px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.06);
+  color:var(--text); cursor:pointer; transition: transform .12s ease, box-shadow .12s ease, background .2s ease;
+  backdrop-filter: blur(6px);
+}
+.btn:hover{transform: translateY(-1px); box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.btn:focus{outline:none; box-shadow:var(--ring)}
+.btn--ok{background:linear-gradient(180deg, #1f3a2c, #10221a); border-color:#1f3a2c}
+.btn--ok:hover{background:linear-gradient(180deg, #27553c, #10221a)}
+.btn--danger{background:linear-gradient(180deg, #40202a, #251219); border-color:#40202a}
+.btn--danger:hover{background:linear-gradient(180deg, #5b2a3a, #251219)}
+
+.footer{
+  position:fixed; bottom:18px; left:50%; transform:translateX(-50%); color:var(--muted); font-size:12px; opacity:.85;
+}
+
+/* Forms */
+.form{
+  width:min(520px, 92vw); padding:26px; border-radius:22px;
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.1); backdrop-filter: blur(10px);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.form h2{margin:0 0 14px; font-size:26px}
+.row{display:flex; gap:10px; margin:8px 0}
+.input{
+  flex:1; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.14);
+  background:rgba(10,12,18,.65); color:var(--text);
+}
+.input:focus{outline:none; box-shadow:var(--ring); border-color:transparent}
+.form .small{color:var(--muted); font-size:12px; margin-top:6px}
+
+/* Animations: card in/out */
+.stage{position:relative; width:min(560px, 92vw); height:520px}
+.stack{position:absolute; inset:0; display:flex; align-items:center; justify-content:center}
+.slide-in{animation: slideIn .35s ease both}
+.slide-out-left{animation: slideOutLeft .32s ease both}
+.slide-out-right{animation: slideOutRight .32s ease both}
+
+@keyframes slideIn{from{opacity:0; transform:translateY(12px) scale(.98)} to{opacity:1; transform:translateY(0) scale(1)}}
+@keyframes slideOutLeft{to{opacity:0; transform:translateX(-40px) rotate(-2deg) scale(.98)}}
+@keyframes slideOutRight{to{opacity:0; transform:translateX(40px) rotate(2deg) scale(.98)}}
+
+/* Floating decorative blobs (pure CSS, subtle) */
+.blob{
+  position:fixed; border-radius:50%;
+  filter: blur(60px); opacity:.24; pointer-events:none; z-index:0;
+  background: radial-gradient(circle at 30% 30%, var(--brand), transparent 55%);
+}
+.blob.b1{width:300px; height:300px; left:-60px; top:120px; animation: float1 14s ease-in-out infinite}
+.blob.b2{width:280px; height:280px; right:-60px; bottom:100px; animation: float2 16s ease-in-out infinite}
+@keyframes float1{50%{transform:translate(30px,-20px)}}
+@keyframes float2{50%{transform:translate(-20px,30px)}}
+
+.hidden{display:none}
